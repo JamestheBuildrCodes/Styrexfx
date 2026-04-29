@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styrex FX - Building Wealth Through Forex</title>
+  <meta name="description" content="Styrex FX is a premium forex trading education, signals, and mentorship platform built around structure, discipline, and verified market execution.">
+  <meta property="og:title" content="Styrex FX - Trading Education, Signals & Mentorship">
+  <meta property="og:description" content="A premium forex education desk for traders who want structure, discipline, live market context, and serious execution.">
+  <meta property="og:image" content="heading.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050607;
+      --ink: #f7f3eb;
+      --muted: #a4aaa4;
+      --dim: #6f746f;
+      --panel: #101315;
+      --panel-2: #161a1d;
+      --line: rgba(255,255,255,.1);
+      --line-strong: rgba(255,255,255,.18);
+      --gold: #dfa83d;
+      --gold-2: #ffd77b;
+      --green: #1fdb83;
+      --red: #ff5c66;
+      --cyan: #72d7ff;
+      --max: 1180px;
+      --radius: 10px;
+      --shadow: 0 34px 120px rgba(0,0,0,.52);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+        radial-gradient(circle at 70% -12%, rgba(223,168,61,.22), transparent 34rem),
+        radial-gradient(circle at 8% 24%, rgba(31,219,131,.12), transparent 24rem),
+        var(--bg);
+      background-size: 48px 48px, 48px 48px, auto, auto, auto;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: linear-gradient(transparent 50%, rgba(255,255,255,.018) 50%);
+      background-size: 100% 4px;
+      opacity: .3;
+      mix-blend-mode: overlay;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .font-display { font-family: "Space Grotesk", Inter, sans-serif; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    }
+
+    .ticker-bar {
+      height: 38px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0,0,0,.3);
+      background: var(--gold);
+      color: #161008;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 30s linear infinite;
+    }
+
+    .ticker-track span { padding: 0 28px; white-space: nowrap; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      backdrop-filter: blur(20px);
+      background: rgba(5,6,7,.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      font-size: 22px;
+    }
+
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #161008;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.24), 0 16px 30px rgba(223,168,61,.22);
+      font-weight: 950;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: #141008;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 18px 40px rgba(223,168,61,.24);
+    }
+    .btn-primary:hover { box-shadow: 0 24px 60px rgba(223,168,61,.34); }
+    .btn-ghost { color: var(--ink); background: rgba(255,255,255,.04); border-color: var(--line); }
+    .btn-ghost:hover { background: rgba(255,255,255,.075); border-color: var(--line-strong); }
+
+    .mobile-menu { display: none; width: 46px; padding: 0; }
+    .mobile-panel {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: rgba(5,6,7,.95);
+      padding: 10px 20px 22px;
+    }
+    .mobile-panel a { display: block; padding: 13px 0; color: var(--muted); font-weight: 800; }
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 116px);
+      display: grid;
+      align-items: center;
+      padding: 72px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -9rem;
+      bottom: -12rem;
+      width: 42rem;
+      height: 42rem;
+      border: 1px solid rgba(223,168,61,.12);
+      border-radius: 50%;
+      animation: spin 24s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) 500px;
+      align-items: center;
+      gap: 62px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(223,168,61,.34);
+      background: rgba(223,168,61,.08);
+      color: var(--gold-2);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(31,219,131,.45);
+      animation: pulse 1.7s infinite;
+    }
+
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 10px rgba(31,219,131,0); }
+      100% { box-shadow: 0 0 0 0 rgba(31,219,131,0); }
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      margin-top: 22px;
+      max-width: 810px;
+      font-size: clamp(56px, 7vw, 110px);
+      line-height: .86;
+      letter-spacing: -.075em;
+      font-weight: 950;
+    }
+
+    .gold-text { color: var(--gold-2); }
+    .hero-copy {
+      max-width: 650px;
+      margin-top: 26px;
+      color: #c8cbc6;
+      font-size: 20px;
+      line-height: 1.72;
+    }
+    .hero-actions { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .proof-row {
+      max-width: 690px;
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .proof-row div {
+      background: rgba(16,19,21,.94);
+      padding: 18px;
+    }
+
+    .proof-row strong { display: block; font-size: 30px; letter-spacing: -.045em; }
+    .proof-row span { color: var(--dim); font-size: 12px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+
+    .profile-stage {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 640px;
+      background: linear-gradient(180deg, rgba(22,26,29,.72), rgba(5,6,7,.96));
+      box-shadow: var(--shadow);
+      isolation: isolate;
+      transform-style: preserve-3d;
+    }
+
+    .profile-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("heading.jpg") center top / cover no-repeat;
+      opacity: .34;
+      filter: saturate(.9) contrast(1.08);
+      z-index: -2;
+    }
+
+    .profile-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(5,6,7,.76) 54%, rgba(5,6,7,.98) 100%);
+      z-index: -1;
+    }
+
+    .avatar-wrap {
+      position: absolute;
+      left: 50%;
+      top: 104px;
+      transform: translateX(-50%);
+      width: min(72%, 360px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(223,168,61,.38), rgba(223,168,61,.04) 58%, transparent 70%);
+      animation: float 5.6s ease-in-out infinite;
+    }
+
+    .avatar-wrap img {
+      width: 74%;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 28px 70px rgba(0,0,0,.45);
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-14px); }
+    }
+
+    .floating-card {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(5,6,7,.78);
+      backdrop-filter: blur(16px);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.36);
+    }
+    .floating-card small { color: var(--dim); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .floating-card strong { display: block; margin-top: 3px; font-size: 24px; color: var(--green); letter-spacing: -.04em; }
+    .card-a { left: 24px; top: 330px; animation: driftA 7s ease-in-out infinite; }
+    .card-b { right: 22px; top: 414px; animation: driftB 8s ease-in-out infinite; }
+    @keyframes driftA { 50% { transform: translate(8px, -12px); } }
+    @keyframes driftB { 50% { transform: translate(-8px, 10px); } }
+
+    .terminal-mini {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(5,6,7,.72);
+      backdrop-filter: blur(18px);
+    }
+    .terminal-mini header {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 15px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      border-bottom: 1px solid var(--line);
+    }
+    .bars { height: 104px; display: flex; align-items: end; gap: 9px; padding: 18px 15px; }
+    .bars i {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, var(--green), rgba(31,219,131,.1));
+      animation: bar 2s ease-in-out infinite;
+    }
+    .bars i:nth-child(1) { height: 38%; animation-delay: .1s; }
+    .bars i:nth-child(2) { height: 58%; animation-delay: .25s; }
+    .bars i:nth-child(3) { height: 44%; animation-delay: .4s; }
+    .bars i:nth-child(4) { height: 76%; animation-delay: .55s; }
+    .bars i:nth-child(5) { height: 66%; animation-delay: .7s; }
+    .bars i:nth-child(6) { height: 88%; animation-delay: .85s; }
+    .bars i:nth-child(7) { height: 72%; animation-delay: 1s; }
+    .bars i:nth-child(8) { height: 94%; animation-delay: 1.15s; }
+    @keyframes bar { 50% { transform: scaleY(.7); opacity: .72; } }
+
+    section { padding: 98px 0; border-top: 1px solid rgba(255,255,255,.065); }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 34px;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      max-width: 790px;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: .94;
+      letter-spacing: -.065em;
+      font-weight: 950;
+    }
+
+    .section-copy {
+      max-width: 470px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(16,19,21,.78);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(0,0,0,.2);
+    }
+    .pad { padding: 26px; }
+
+    .live-prices {
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    }
+    .tv-wrap {
+      min-height: 90px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b0e10;
+    }
+    .market-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .market-tile {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 17px;
+      background: rgba(255,255,255,.025);
+      position: relative;
+      overflow: hidden;
+    }
+    .market-tile::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), transparent);
+      transform-origin: left;
+      animation: loading 3s linear infinite;
+    }
+    @keyframes loading { 0% { transform: scaleX(.16); } 60% { transform: scaleX(.92); } 100% { transform: scaleX(.16); } }
+    .market-tile span { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 900; }
+    .market-tile strong { display: block; margin-top: 6px; font-size: 28px; letter-spacing: -.05em; }
+    .market-tile em { color: var(--green); font-style: normal; font-weight: 850; font-size: 13px; }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 18px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      min-height: 150px;
+      background: rgba(255,255,255,.025);
+    }
+    .metric span { color: var(--dim); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 900; }
+    .metric strong { display: block; margin-top: 14px; font-size: 44px; line-height: 1; letter-spacing: -.065em; }
+    .metric p { margin-top: 10px; color: var(--green); font-size: 13px; font-weight: 850; }
+
+    .trade-stack { display: grid; gap: 12px; }
+    .trade-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+      border-radius: 10px;
+      align-items: center;
+      transform: translateZ(0);
+    }
+    .trade-card b { display: block; font-size: 18px; letter-spacing: -.025em; }
+    .trade-card span { color: var(--dim); font-size: 13px; }
+    .profit { color: var(--green); font-weight: 950; }
+    .loss { color: var(--red); font-weight: 950; }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: 520px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .flyer-card {
+      position: sticky;
+      top: 104px;
+      border: 1px solid rgba(31,219,131,.28);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #071009;
+      box-shadow: var(--shadow);
+    }
+    .flyer-card img { width: 100%; }
+    .flyer-overlay {
+      position: absolute;
+      inset: auto 18px 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .course-copy {
+      display: grid;
+      gap: 14px;
+    }
+    .module {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 18px;
+      padding: 21px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+      border-radius: 10px;
+    }
+    .module-num { color: var(--gold-2); font-size: 13px; font-weight: 950; letter-spacing: .1em; }
+    .module h3 { font-size: 23px; letter-spacing: -.04em; }
+    .module p { margin-top: 7px; color: var(--muted); }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .offer {
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      background: rgba(16,19,21,.78);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .offer:hover { transform: translateY(-8px); border-color: rgba(223,168,61,.34); }
+    .offer.featured { border-color: rgba(223,168,61,.42); background: linear-gradient(180deg, rgba(223,168,61,.12), rgba(16,19,21,.78)); }
+    .offer h3 { font-size: 29px; letter-spacing: -.05em; }
+    .offer p { margin-top: 12px; color: var(--muted); }
+    .offer ul { display: grid; gap: 12px; list-style: none; padding: 0; margin: 24px 0 28px; color: #c9cdc8; }
+    .offer li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-right: 10px; transform: translateY(-1px); }
+    .price { margin-top: auto; font-size: 34px; font-weight: 950; letter-spacing: -.06em; }
+
+    .x-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 18px;
+    }
+    .x-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(16,19,21,.78);
+    }
+    .x-cover {
+      min-height: 180px;
+      background: url("heading.jpg") center / cover no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+    .x-body { padding: 24px; }
+    .profile-line {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .profile-line img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.16);
+    }
+    .profile-line b { font-size: 24px; letter-spacing: -.04em; }
+    .verified { color: var(--cyan); font-weight: 950; }
+    .stat-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 20px; }
+    .stat-list div { background: rgba(5,6,7,.58); padding: 16px; }
+    .stat-list strong { display: block; font-size: 27px; letter-spacing: -.05em; }
+    .stat-list span { color: var(--dim); font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
+
+    .proof-wall { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .proof-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      background: rgba(255,255,255,.025);
+    }
+    .proof-card small { color: var(--gold-2); text-transform: uppercase; letter-spacing: .09em; font-weight: 950; }
+    .proof-card p { margin-top: 12px; color: #d9dcd7; }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .quote {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      background: rgba(16,19,21,.78);
+    }
+    .stars { color: var(--gold-2); letter-spacing: .1em; font-size: 13px; }
+    .quote p { margin-top: 18px; color: #e2e4df; font-size: 17px; }
+    .quote b { display: block; margin-top: 24px; }
+    .quote span { color: var(--dim); font-size: 13px; }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .story-image {
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: url("heading.jpg") center / cover no-repeat;
+      overflow: hidden;
+      position: relative;
+    }
+    .story-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(5,6,7,.88));
+    }
+    .story-badge {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      z-index: 1;
+      width: min(420px, calc(100% - 48px));
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px;
+      background: rgba(5,6,7,.72);
+      backdrop-filter: blur(16px);
+      padding: 18px;
+    }
+    .story-badge strong { display: block; font-size: 28px; letter-spacing: -.05em; }
+    .story-badge span { color: var(--muted); }
+
+    .cta {
+      padding: 96px 0;
+      background:
+        linear-gradient(90deg, rgba(223,168,61,.18), transparent 62%),
+        #0b0d0e;
+    }
+    .cta-box {
+      border: 1px solid rgba(223,168,61,.35);
+      border-radius: var(--radius);
+      background: rgba(16,19,21,.78);
+      box-shadow: var(--shadow);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: center;
+    }
+    .lead-form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .lead-form input {
+      min-width: 0;
+      height: 54px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,.045);
+      color: var(--ink);
+      padding: 0 15px;
+      outline: none;
+    }
+    .lead-form input:focus { border-color: rgba(223,168,61,.66); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 44px 0;
+      color: var(--dim);
+      font-size: 13px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr .8fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .footer-links { display: grid; gap: 8px; justify-items: end; }
+    .footer-links a { color: var(--muted); }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: .08s; }
+    .delay-2 { transition-delay: .16s; }
+    .delay-3 { transition-delay: .24s; }
+
+    @media (max-width: 1020px) {
+      .nav-links { display: none; }
+      .mobile-menu { display: inline-flex; }
+      .mobile-panel.open { display: block; }
+      .hero-grid, .results-grid, .course-grid, .x-grid, .story-grid, .cta-box { grid-template-columns: 1fr; }
+      .profile-stage, .flyer-card { position: relative; top: auto; }
+      .profile-stage { min-height: 580px; }
+      .market-grid, .offer-grid, .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 24px, var(--max)); }
+      .ticker-bar { height: 34px; font-size: 10px; }
+      .nav-inner { height: 68px; }
+      .nav-actions > a.btn-ghost { display: none; }
+      .brand { font-size: 19px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .hero { padding: 36px 0 62px; }
+      h1 { font-size: clamp(52px, 15vw, 62px); }
+      h2 { font-size: clamp(34px, 11vw, 46px); }
+      .hero-copy, .section-copy { font-size: 16px; }
+      .hero-actions .btn, .lead-form .btn { width: 100%; }
+      .proof-row, .market-grid, .metrics, .offer-grid, .testimonial-grid, .proof-wall, .footer-grid, .stat-list { grid-template-columns: 1fr; }
+      .profile-stage { min-height: 520px; }
+      .avatar-wrap { top: 78px; width: 78%; }
+      .card-a { left: 12px; top: 300px; }
+      .card-b { right: 12px; top: 376px; }
+      .floating-card strong { font-size: 20px; }
+      .terminal-mini { left: 12px; right: 12px; }
+      .section { padding: 72px 0; }
+      section { padding: 72px 0; }
+      .module { grid-template-columns: 1fr; }
+      .trade-card { grid-template-columns: 1fr; }
+      .lead-form { grid-template-columns: 1fr; }
+      .footer-links { justify-items: start; }
+      .flyer-overlay { position: static; padding: 14px; background: rgba(5,6,7,.92); }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="ticker-bar">
+    <div class="ticker-track" aria-label="Trading highlights">
+      <span>EUR/USD +2.3%</span><span>GBP/JPY +4.1%</span><span>XAU/USD +1.8%</span><span>NAS100 +3.2%</span><span>Live signals desk active</span><span>Course: 10x Trading Course</span>
+      <span>EUR/USD +2.3%</span><span>GBP/JPY +4.1%</span><span>XAU/USD +1.8%</span><span>NAS100 +3.2%</span><span>Live signals desk active</span><span>Course: 10x Trading Course</span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="brand" aria-label="Styrex FX home">
+        <span class="brand-mark">S</span>
+        <span>Styrex FX</span>
+      </a>
+      <div class="nav-links">
+        <a href="#markets">Live prices</a>
+        <a href="#results">Results</a>
+        <a href="#course">Course</a>
+        <a href="#offers">Offers</a>
+        <a href="#proof">X proof</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://x.com/Thissstyrex" target="_blank" rel="noopener">View X</a>
+        <a class="btn btn-primary" href="#course">Join Course</a>
+        <button class="btn btn-ghost mobile-menu" type="button" aria-label="Open menu" id="menuBtn">☰</button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#markets">Live prices</a>
+      <a href="#results">Results</a>
+      <a href="#course">Course</a>
+      <a href="#offers">Offers</a>
+      <a href="#proof">X proof</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow reveal"><span class="pulse"></span> Financial day trader · Trading education · Live signals</div>
+          <h1 class="font-display reveal delay-1">Trade with structure. <span class="gold-text">Compound with discipline.</span></h1>
+          <p class="hero-copy reveal delay-2">Styrex FX is a premium trading universe for traders who want repeatable execution, clean risk management, live market context, and a serious path from learning to performance.</p>
+          <div class="hero-actions reveal delay-3">
+            <a class="btn btn-primary" href="#course">Explore 10x Course</a>
+            <a class="btn btn-ghost" href="#results">See Trade Results</a>
+          </div>
+          <div class="proof-row reveal delay-3">
+            <div><strong>6K+</strong><span>X followers</span></div>
+            <div><strong>4K</strong><span>Public posts</span></div>
+            <div><strong>10x</strong><span>Course system</span></div>
+          </div>
+        </div>
+
+        <aside class="profile-stage reveal delay-2" id="tiltCard" aria-label="Styrex FX premium profile visual">
+          <div class="avatar-wrap">
+            <img src="styrex.jpg" alt="Styrex FX illustrated portrait">
+          </div>
+          <div class="floating-card card-a">
+            <small>Signal desk</small>
+            <strong>London open</strong>
+          </div>
+          <div class="floating-card card-b">
+            <small>Risk model</small>
+            <strong>1% cap</strong>
+          </div>
+          <div class="terminal-mini">
+            <header><span>Styrex performance monitor</span><span class="profit">Active</span></header>
+            <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="markets">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="font-display">Live prices that make the site feel alive.</h2>
+          <p class="section-copy">For true live prices, you either use a market-data API or embed a trusted widget. This build uses TradingView widgets, so you do not need to pay for a custom API to launch.</p>
+        </div>
+        <div class="panel live-prices reveal delay-1">
+          <div class="tv-wrap">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+              {
+                "symbols": [
+                  {"proName":"FX:EURUSD","title":"EUR/USD"},
+                  {"proName":"FX:GBPJPY","title":"GBP/JPY"},
+                  {"proName":"OANDA:XAUUSD","title":"Gold"},
+                  {"proName":"FOREXCOM:NSXUSD","title":"NAS100"},
+                  {"proName":"FX:GBPUSD","title":"GBP/USD"},
+                  {"proName":"FX:USDJPY","title":"USD/JPY"}
+                ],
+                "showSymbolLogo": true,
+                "isTransparent": true,
+                "displayMode": "adaptive",
+                "colorTheme": "dark",
+                "locale": "en"
+              }
+              </script>
+            </div>
+          </div>
+          <div class="market-grid" aria-label="Featured market tiles">
+            <div class="market-tile"><span>XAU/USD</span><strong id="goldPrice">2364.82</strong><em>Live visual feed</em></div>
+            <div class="market-tile"><span>GBP/JPY</span><strong id="gbpjpyPrice">191.42</strong><em>Session watch</em></div>
+            <div class="market-tile"><span>EUR/USD</span><strong id="eurusdPrice">1.0718</strong><em>London range</em></div>
+            <div class="market-tile"><span>NAS100</span><strong id="nasPrice">18140</strong><em>Momentum watch</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="font-display">Results should look verified, dated, and calm.</h2>
+          <p class="section-copy">This section is built for trade receipts: pair, date, session, risk note, result, and status. Add real screenshots as you collect them, but keep the presentation structured.</p>
+        </div>
+        <div class="results-grid">
+          <div class="panel pad reveal delay-1">
+            <div class="metrics">
+              <div class="metric"><span>Public community</span><strong>6K+</strong><p>Followers from X profile</p></div>
+              <div class="metric"><span>Content library</span><strong>4K</strong><p>Public posts indexed</p></div>
+              <div class="metric"><span>Education focus</span><strong>10x</strong><p>Trading course system</p></div>
+              <div class="metric"><span>Core method</span><strong>1%</strong><p>Risk-first execution</p></div>
+            </div>
+          </div>
+          <div class="panel pad reveal delay-2">
+            <div class="trade-stack">
+              <article class="trade-card"><div><b>Prop Firm Progress Story</b><span>Public X proof theme · students and workers passing challenges</span></div><div class="profit">Weekly withdrawals</div></article>
+              <article class="trade-card"><div><b>XAU/USD London Model</b><span>Course use case · lower-timeframe execution</span></div><div class="profit">Structure setup</div></article>
+              <article class="trade-card"><div><b>Risk-Control Example</b><span>Trading psychology · stop hit, capital protected</span></div><div class="loss">Loss contained</div></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="course">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="font-display">Turn the course flyer into the flagship sales engine.</h2>
+          <p class="section-copy">The uploaded flyer is now part of the website, but the surrounding interface upgrades it into a premium product section with clear modules and conversion actions.</p>
+        </div>
+        <div class="course-grid">
+          <article class="flyer-card reveal delay-1">
+            <img src="WhatsApp%20Image%202026-04-22%20at%2005.46.41.jpeg" alt="Styrex 10x Trading Course flyer">
+            <div class="flyer-overlay">
+              <a class="btn btn-primary" href="https://x.com/Thissstyrex" target="_blank" rel="noopener">DM Styrex to Enroll</a>
+              <a class="btn btn-ghost" href="#offers">Compare Offers</a>
+            </div>
+          </article>
+          <div class="course-copy">
+            <article class="module reveal delay-1"><div class="module-num">01</div><div><h3>The art of scaling</h3><p>Learn how to compound intelligently without turning every trade into a high-risk gamble.</p></div></article>
+            <article class="module reveal delay-2"><div class="module-num">02</div><div><h3>Stacking, flipping, and lower-timeframe trading</h3><p>Understand how Styrex frames intraday opportunities and builds decisions across timeframes.</p></div></article>
+            <article class="module reveal delay-2"><div class="module-num">03</div><div><h3>Range theory and key-level entry model</h3><p>Use market structure, ranges, and key levels to avoid random entries and chase-free execution.</p></div></article>
+            <article class="module reveal delay-3"><div class="module-num">04</div><div><h3>Reversals, continuation, and weekly direction</h3><p>Build context before the trade, then execute with a plan when the market confirms.</p></div></article>
+            <article class="module reveal delay-3"><div class="module-num">05</div><div><h3>Fear of loss, fear of execution, and FOMO</h3><p>Trade psychology, missed-trade discipline, journaling, and emotional control for real market conditions.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offers">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="font-display">Three offers. One premium ladder.</h2>
+          <p class="section-copy">Signals bring traders in, the course builds skill, and mentorship gives high-touch accountability. This hierarchy is what makes the website feel expensive.</p>
+        </div>
+        <div class="offer-grid">
+          <article class="offer reveal delay-1">
+            <h3>Live Signals</h3>
+            <p>Trade ideas delivered with context, entry, invalidation, and take-profit zones.</p>
+            <ul>
+              <li>Forex, gold, and indices watchlist</li>
+              <li>London and New York session focus</li>
+              <li>Risk-first trade notes</li>
+              <li>Telegram or WhatsApp delivery</li>
+            </ul>
+            <div class="price">Monthly Access</div>
+          </article>
+          <article class="offer featured reveal delay-2">
+            <h3>10x Trading Course</h3>
+            <p>The full compound-effect trading curriculum built from the uploaded course flyer.</p>
+            <ul>
+              <li>Scaling and flipping framework</li>
+              <li>Key-level entry model</li>
+              <li>Range theory and weekly direction</li>
+              <li>Trading psychology and application</li>
+            </ul>
+            <div class="price">Flagship</div>
+          </article>
+          <article class="offer reveal delay-3">
+            <h3>1-on-1 Mentorship</h3>
+            <p>Private coaching for traders who want direct review, accountability, and refined execution.</p>
+            <ul>
+              <li>Personal trade reviews</li>
+              <li>Custom execution plan</li>
+              <li>Private feedback sessions</li>
+              <li>Direct access and accountability</li>
+            </ul>
+            <div class="price">Application Only</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="font-display">A proof wall connected to Styrex’s X presence.</h2>
+          <p class="section-copy">The X profile link becomes a trust asset, not just a footer icon. This section can later be connected to the X API or updated manually with screenshots of trade results.</p>
+        </div>
+        <div class="x-grid">
+          <aside class="x-card reveal delay-1">
+            <div class="x-cover"></div>
+            <div class="x-body">
+              <div class="profile-line">
+                <img src="styrex.jpg" alt="Styrex avatar">
+                <div><b>STYREX <span class="verified">✓</span></b><br><span>@Thissstyrex</span></div>
+              </div>
+              <p class="section-copy">Financial Day Trader · Regenerative Educator · Product Marketer · Risk Taker. Public profile shows a growing trading audience and proof-led content.</p>
+              <div class="stat-list">
+                <div><strong>6K</strong><span>Followers</span></div>
+                <div><strong>4K</strong><span>Posts</span></div>
+                <div><strong>2K</strong><span>Likes</span></div>
+              </div>
+              <div style="margin-top:22px"><a class="btn btn-primary" href="https://x.com/Thissstyrex" target="_blank" rel="noopener">Open X Profile</a></div>
+            </div>
+          </aside>
+          <div class="panel pad reveal delay-2">
+            <div class="proof-wall">
+              <article class="proof-card"><small>Public proof theme</small><p>Students and working traders passing prop-firm challenges while still managing real-life commitments.</p></article>
+              <article class="proof-card"><small>Course proof</small><p>The 10x course focuses on scaling, lower timeframes, range theory, key levels, and psychology.</p></article>
+              <article class="proof-card"><small>Result slot</small><p>Add verified screenshots here: trade pair, date, account size, risk, and result.</p></article>
+              <article class="proof-card"><small>Result slot</small><p>Add weekly withdrawal receipts or funded-account proof with dates and disclaimers.</p></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="font-display">Student transformation, packaged like a luxury brand.</h2>
+          <p class="section-copy">Short, specific testimonials sell better than long generic praise. These are written as premium placeholders until real student quotes are supplied.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="quote reveal delay-1"><div class="stars">★★★★★</div><p>"The course finally helped me understand why I was entering late. The key-level model changed my whole execution."</p><b>Course Student</b><span>10x Trading Course</span></article>
+          <article class="quote reveal delay-2"><div class="stars">★★★★★</div><p>"The signals are not just calls. The reasoning helped me learn what to wait for before touching the button."</p><b>Signal Member</b><span>Live Signals Desk</span></article>
+          <article class="quote reveal delay-3"><div class="stars">★★★★★</div><p>"The mentorship forced me to fix risk and psychology. I stopped overtrading and started respecting the plan."</p><b>Mentorship Trader</b><span>Private Coaching</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap story-grid">
+        <div class="story-image reveal">
+          <div class="story-badge"><strong>Styrex</strong><span>Financial day trader · Trading education · Trading contents · Building wealth through forex.</span></div>
+        </div>
+        <div class="panel pad reveal delay-1">
+          <div class="eyebrow">Founder story</div>
+          <h2 class="font-display" style="margin-top:22px">The brand should feel bigger than one course.</h2>
+          <p class="hero-copy" style="font-size:18px">Styrex FX should read as a trading universe: a public proof engine on X, a flagship education product, a live signals desk, and a mentorship path for serious traders. That is the difference between a landing page and a $50,000 digital brand.</p>
+          <div class="proof-row" style="margin-top:34px">
+            <div><strong>SMC</strong><span>Methodology</span></div>
+            <div><strong>10x</strong><span>Course</span></div>
+            <div><strong>FX</strong><span>Trading desk</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap cta-box reveal">
+        <div>
+          <div class="eyebrow">Free resource</div>
+          <h2 class="font-display" style="margin-top:20px">Get the pre-trade checklist.</h2>
+          <p class="section-copy" style="margin-top:16px">Capture leads with a checklist that prepares traders for the full 10x course: structure, risk, execution, and psychology before entry.</p>
+        </div>
+        <form class="lead-form" onsubmit="event.preventDefault(); alert('Connect this form to your email tool, WhatsApp, or course checkout.');">
+          <input type="email" placeholder="Email address" aria-label="Email address" required>
+          <button class="btn btn-primary" type="submit">Send Guide</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div class="brand"><span class="brand-mark">S</span><span>Styrex FX</span></div>
+      <p>Risk disclaimer: Forex and financial markets involve substantial risk of loss and are not suitable for every investor. Educational content, signals, and course materials are not financial advice. Past performance does not guarantee future results.</p>
+      <div class="footer-links">
+        <a href="https://x.com/Thissstyrex" target="_blank" rel="noopener">X Profile</a>
+        <a href="#course">10x Course</a>
+        <a href="#markets">Live prices</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add("js");
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobilePanel = document.getElementById("mobilePanel");
+    menuBtn?.addEventListener("click", () => mobilePanel.classList.toggle("open"));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const tiltCard = document.getElementById("tiltCard");
+    tiltCard?.addEventListener("mousemove", (event) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${y * -8}deg)`;
+    });
+    tiltCard?.addEventListener("mouseleave", () => {
+      tiltCard.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg)";
+    });
+
+    const prices = [
+      ["goldPrice", 2364.82, 1.8],
+      ["gbpjpyPrice", 191.42, .09],
+      ["eurusdPrice", 1.0718, .0007],
+      ["nasPrice", 18140, 18]
+    ];
+    setInterval(() => {
+      prices.forEach(([id, base, range]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const next = base + (Math.random() - 0.5) * range;
+        el.textContent = id === "nasPrice" ? Math.round(next).toString() : next.toFixed(id === "eurusdPrice" ? 4 : 2);
+      });
+    }, 1800);
+  </script>
+</body>
+</html>
